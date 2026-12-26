@@ -169,18 +169,14 @@ def shelf(x, y, flip=1):
 
 
 def steam(cx, cy, scale=1.0, a=150):
-    for dx, ph in ((-30, 0), (2, 2.1), (32, 4.2)):
-        pts = []
-        for i in range(41):
-            t = i / 40
-            pts.append((cx + dx * scale + math.sin(t * 3.4 + ph) * 13 * scale,
-                        cy - t * 132 * scale))
-        # fade alpha along the curl by drawing in three segments
-        for lo, hi, frac in ((0, 16, 0.85), (14, 29, 0.55), (27, 41, 0.32)):
-            stroke(pts[lo:hi], 13 * scale, 19 * scale,
-                   (255, 248, 236), int(a * 0.34 * frac))
-            stroke(pts[lo:hi], 6 * scale, 9 * scale,
-                   (255, 255, 255), int(a * 0.5 * frac))
+    for dx, ph in ((-26, 0.0), (24, 2.4)):
+        for i in range(9):
+            t = i / 8
+            x = cx + dx * scale * (1 - t * 0.4) + math.sin(t * 3.6 + ph) * 12 * scale
+            y = cy - t * 118 * scale
+            rx = (15 + t * 17) * scale
+            ellipse(x, y, rx, rx * 0.62, (255, 248, 238),
+                    int(a * 0.16 * (1 - t * 0.55)))
 
 
 def bowl(cx, cy, r, body=RED, toppings=True):
@@ -192,7 +188,15 @@ def bowl(cx, cy, r, body=RED, toppings=True):
         t = i / 40
         yy = cy + t * r * 0.66
         half = r * (1 - 0.62 * t * t)
-        span(yy, cx - half, cx + half, blend(body, (255, 255, 255), int(30 * (1 - t))))
+        span(yy, cx - half, cx + half, blend((255, 255, 255), body, int(34 * (1 - t))))
+    # shaded right flank + a cream stripe band
+    for i in range(41):
+        t = i / 40
+        yy = cy + t * r * 0.66
+        half = r * (1 - 0.62 * t * t)
+        span(yy, cx + half * 0.45, cx + half, (0, 0, 0), 36)
+        if 0.30 < t < 0.42:
+            span(yy, cx - half, cx + half, CREAM, 215)
     ellipse(cx, cy, r, r * 0.30, INK)
     ellipse(cx, cy, r * 0.94, r * 0.26, CREAM)
     ellipse(cx, cy, r * 0.86, r * 0.22, BROTH)
@@ -249,8 +253,8 @@ def octopus():
     # apron
     poly([(428, 586), (596, 586), (636, 776), (388, 776)], CREAM)
     poly([(428, 586), (596, 586), (606, 640), (418, 640)], (240, 224, 196))
-    line(452, 560, 440, 600, 16, TEAL)               # apron straps
-    line(572, 560, 584, 600, 16, TEAL)
+    line(466, 586, 512, 622, 13, TEAL)               # apron collar V
+    line(558, 586, 512, 622, 13, TEAL)
     line(428, 586, 596, 586, 8, TEAL)
     circle(512, 690, 30, TEAL)
     circle(512, 690, 21, CREAM)
@@ -326,12 +330,17 @@ def props():
     for x, y in ((742, 330), (776, 356), (726, 392), (788, 412), (752, 448), (806, 452)):
         circle(x, y, 8, (84, 178, 92))
         circle(x, y, 4, (190, 240, 190))
-    # serving bowl on arm 4 + steam
-    bowl(868, 548, 84, TEAL)
-    steam(868, 500, 0.58, 140)
+    # plate of halved eggs balanced on arm 4
+    ellipse(868, 566, 86, 20, INK)
+    ellipse(868, 560, 86, 20, CREAM)
+    ellipse(868, 558, 72, 15, (240, 224, 196))
+    for dx in (-44, 0, 44):
+        ellipse(868 + dx, 546, 24, 17, (255, 252, 244))
+        ellipse(868 + dx, 546, 12, 9, (250, 168, 40))
+        circle(868 + dx - 4, 542, 3, (255, 226, 160))
     # finished bowl under arm 5
     bowl(206, 748, 80, RED)
-    steam(206, 704, 0.55, 130)
+    steam(206, 712, 0.42, 120)
     # noodle lift under arm 6 chopsticks
     bowl(812, 748, 96, (52, 84, 140))
     for i in range(7):
@@ -342,8 +351,8 @@ def props():
             pts.append((x + math.sin(t * 6.0 + i * 1.3) * 7 * t,
                         716 - t * 128))
         stroke(pts, 7, 6, NOODLE)
-    line(806, 692, 872, 566, 9, WOOD_D)              # chopsticks
-    line(820, 700, 896, 584, 9, WOOD_D)
+    line(806, 692, 862, 584, 9, WOOD_D)              # chopsticks
+    line(820, 700, 884, 606, 9, WOOD_D)
     steam(812, 700, 0.55, 110)
     # order ticket in arm 7
     poly([(248, 650), (322, 664), (310, 748), (236, 734)], CREAM)
@@ -392,7 +401,6 @@ def counter_and_customers():
     ellipse(872, 914, 48, 40, (88, 76, 98), 160)
     # their bowls on the counter edge
     bowl(300, 800, 62, TEAL)
-    bowl(724, 800, 62, RED)
 
 
 def finish():
