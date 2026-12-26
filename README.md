@@ -6,8 +6,8 @@
 
 One square illustration of a focused octopus chef in a hachimaki headband
 running a busy ramen kitchen: all eight arms at work at once — ladling
-broth, stirring the stock pot, raining spring onions, serving a steaming
-bowl, sliding a finished bowl along the counter, lifting noodles with
+broth, stirring the stock pot, raining spring onions, balancing a plate of
+halved eggs, sliding a finished bowl along the counter, lifting noodles with
 chopsticks, holding an order ticket and ringing the service bell — across
 a bustling counter with cat and rabbit customers, hanging lanterns and
 warm kitchen light. `main.py` is Python standard library only (its own

@@ -176,7 +176,7 @@ def steam(cx, cy, scale=1.0, a=150):
             y = cy - t * 118 * scale
             rx = (15 + t * 17) * scale
             ellipse(x, y, rx, rx * 0.62, (255, 248, 238),
-                    int(a * 0.16 * (1 - t * 0.55)))
+                    int(a * 0.23 * (1 - t * 0.55)))
 
 
 def bowl(cx, cy, r, body=RED, toppings=True):
@@ -240,7 +240,7 @@ def octopus():
     # arm 3: up-right, sprinkling spring onions
     tentacle(bez((632, 460), (716, 380), (748, 318), (762, 278)), 60, 30)
     # arm 4: right, holding a serving bowl high
-    tentacle(bez((646, 545), (760, 540), (826, 560), (862, 600)), 62, 34)
+    tentacle(bez((646, 535), (760, 515), (826, 528), (862, 562)), 62, 34)
 
     # ---- body / head ----
     ellipse(512, 640, 196, 150, CORAL_D)             # lower body shade
@@ -300,7 +300,7 @@ def octopus():
     # arm 7: lower-left, holding an order ticket
     tentacle(bez((452, 730), (392, 758), (340, 748), (306, 724)), 56, 30)
     # arm 8: lower-right, ringing the service bell
-    tentacle(bez((576, 730), (638, 764), (686, 760), (718, 742)), 56, 30)
+    tentacle(bez((576, 730), (622, 766), (646, 762), (660, 744)), 56, 30)
 
 
 def props():
@@ -331,13 +331,13 @@ def props():
         circle(x, y, 8, (84, 178, 92))
         circle(x, y, 4, (190, 240, 190))
     # plate of halved eggs balanced on arm 4
-    ellipse(868, 566, 86, 20, INK)
-    ellipse(868, 560, 86, 20, CREAM)
-    ellipse(868, 558, 72, 15, (240, 224, 196))
+    ellipse(868, 532, 86, 20, INK)
+    ellipse(868, 526, 86, 20, CREAM)
+    ellipse(868, 524, 72, 15, (240, 224, 196))
     for dx in (-44, 0, 44):
-        ellipse(868 + dx, 546, 24, 17, (255, 252, 244))
-        ellipse(868 + dx, 546, 12, 9, (250, 168, 40))
-        circle(868 + dx - 4, 542, 3, (255, 226, 160))
+        ellipse(868 + dx, 512, 24, 17, (255, 252, 244))
+        ellipse(868 + dx, 512, 12, 9, (250, 168, 40))
+        circle(868 + dx - 4, 508, 3, (255, 226, 160))
     # finished bowl under arm 5
     bowl(206, 748, 80, RED)
     steam(206, 712, 0.42, 120)
@@ -361,13 +361,13 @@ def props():
         line(256, 690 + i * 17, 308, 702 + i * 17, 6, (170, 150, 130))
     circle(284, 666, 9, RED)
     # service bell under arm 8
-    ellipse(724, 796, 52, 13, (0, 0, 0), 70)
-    ellipse(724, 782, 48, 32, GOLD)
-    ellipse(706, 768, 20, 13, (255, 232, 170))
-    rect(670, 790, 778, 802, INK)
-    circle(724, 746, 10, INK)
+    ellipse(662, 796, 52, 13, (0, 0, 0), 70)
+    ellipse(662, 782, 48, 32, GOLD)
+    ellipse(644, 768, 20, 13, (255, 232, 170))
+    rect(608, 790, 716, 802, INK)
+    circle(662, 746, 10, INK)
     for r in (64, 84):
-        ring(724, 782, r, r * 0.62, 5, GOLD, 120)
+        ring(662, 782, r, r * 0.62, 5, GOLD, 120)
 
 
 def counter_and_customers():
